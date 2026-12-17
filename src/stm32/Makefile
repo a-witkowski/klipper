@@ -72,6 +72,7 @@ i2c-src-$(CONFIG_MACH_STM32F1) := stm32/i2c.c
 i2c-src-$(CONFIG_MACH_STM32F2) := stm32/i2c.c
 i2c-src-$(CONFIG_MACH_STM32F4) := stm32/i2c.c
 src-$(CONFIG_WANT_I2C) += $(i2c-src-y)
+src-$(CONFIG_WANT_STM32_FSMC_LCD) += stm32/fsmc_lcd.c
 serial-src-y := stm32/serial.c
 serial-src-$(CONFIG_MACH_STM32F0) := stm32/stm32f0_serial.c
 serial-src-$(CONFIG_MACH_STM32G0) := stm32/stm32f0_serial.c

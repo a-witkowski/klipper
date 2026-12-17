@@ -4936,6 +4936,66 @@ lcd_type:
 ...
 ```
 
+#### ili9488_fsmc display
+
+Information on configuring an ILI9488 based color TFT connected to the
+FSMC bus of an stm32f103 micro-controller (for example the stock 3.5"
+screen of Tronxy printers with CXY-V5/V6/V8 mainboards). The
+micro-controller firmware must be built with "Support FSMC TFT display"
+enabled. The touch panel is not used. See
+[sample-tronxy-fsmc-display.cfg](../config/sample-tronxy-fsmc-display.cfg)
+for an example layout.
+
+```
+[display]
+lcd_type: ili9488_fsmc
+reset_pin:
+#   The pin connected to the display reset line. This parameter must
+#   be provided (PF11 on Tronxy boards).
+backlight_pin:
+#   The pin that switches the display backlight. This parameter must
+#   be provided (PD13 on Tronxy boards).
+#fsmc_cs: 1
+#   The FSMC chip select (NE1-NE4) the display is connected to. The
+#   default is 1 (NE1 = PD7).
+#fsmc_rs: 16
+#   The FSMC address line used as the display RS (command/data)
+#   signal. The default is 16 (A16 = PD11).
+#fsmc_write_timing: 15, 15
+#   FSMC write address setup and data setup times in mcu clock
+#   cycles. Smaller values draw faster. The default is 15, 15.
+#width: 480
+#height: 320
+#   The display resolution in pixels (after rotation). The default is
+#   480x320.
+#scale: 2
+#   Font scale. Each character uses an 8x16 pixel cell multiplied by
+#   this value (1 = 60x20, 2 = 30x10, 3 = 20x6, 4 = 15x5 characters
+#   on a 480x320 screen). The default is 2.
+#rotate_180: False
+#   Rotate the image by 180 degrees. The default is False.
+#color_order: bgr
+#   The color order of the panel, either "bgr" or "rgb". The default
+#   is bgr.
+#madctl:
+#   A raw value for the controller MADCTL register. If set, it
+#   overrides rotate_180 and color_order. The default is 0xe8.
+#invert_colors: False
+#   Enable the controller color inversion mode. The default is False.
+#init_sequence: ili9488
+#   Either "ili9488" (vendor specific power, gamma and timing setup) or
+#   "minimal" (generic MIPI-DCS commands only). The default is
+#   ili9488.
+#fg_color: FFFFFF
+#bg_color: 000000
+#   Text (foreground) and background colors as RRGGBB hex values
+#   (without a leading '#'). The defaults are white on black.
+#row_colors:
+#   An optional comma separated list of text colors, one per text row.
+#   Empty entries use fg_color.
+...
+```
+
 ### [display_data]
 
 Support for displaying custom data on an lcd screen. One may create

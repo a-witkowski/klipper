@@ -273,6 +273,16 @@ config STM32F103GD_DISABLE_SWD
         and PA14 pins from being available. Selecting this option
         disables SWD at startup and thus makes these pins available.
 
+config WANT_STM32_FSMC_LCD
+    bool "Support FSMC TFT display (ILI9488 on Tronxy/Chitu boards)"
+    depends on MACH_STM32F103 && !MACH_STM32F103x6
+    default n
+    help
+        Enable support for a parallel TFT display (such as the
+        ILI9488 based 3.5" stock screen on Tronxy CXY-V5/V6/V8
+        boards) connected to the stm32f103 FSMC bus. Use with
+        "lcd_type: ili9488_fsmc" in the [display] config section.
+
 config STM32_DFU_ROM_ADDRESS
     hex
     default 0 if !USB

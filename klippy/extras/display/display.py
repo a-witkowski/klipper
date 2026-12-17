@@ -7,6 +7,7 @@
 # This file may be distributed under the terms of the GNU GPLv3 license.
 import logging, os, ast
 from . import aip31068_spi, hd44780, st7920, uc1701, menu
+from . import fsmc_tft
 
 # Normal time between each screen redraw
 REDRAW_TIME = 0.500
@@ -19,7 +20,8 @@ LCD_chips = {
     'ssd1306': uc1701.SSD1306, 'sh1106': uc1701.SH1106,
     'hd44780_spi': hd44780.hd44780_spi,
     'hd44780_i2c': hd44780.hd44780_i2c,
-    'aip31068_spi':aip31068_spi.aip31068_spi
+    'aip31068_spi':aip31068_spi.aip31068_spi,
+    'ili9488_fsmc': fsmc_tft.FsmcTFT
 }
 
 # Storage of [display_template my_template] config sections
